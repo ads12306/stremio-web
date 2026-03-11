@@ -26,6 +26,16 @@ describe('routesRegexp', () => {
                 .toEqual(['/']);
         });
 
+        it('match /board', async () => {
+            expect(Array.from('/board'.match(routesRegexp.board.regexp)))
+                .toEqual(['/board']);
+        });
+
+        it('not match board', async () => {
+            expect('board'.match(routesRegexp.board.regexp))
+                .toBe(null);
+        });
+
         it('not match /1', async () => {
             expect('/1'.match(routesRegexp.board.regexp))
                 .toBe(null);
